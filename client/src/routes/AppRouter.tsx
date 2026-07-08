@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
 import { HomePage } from '../pages/HomePage';
 import { LoginPage } from '../pages/LoginPage';
+import { SignupPage } from '../pages/SignupPage';
 import { CreatorStudioPage } from '../pages/CreatorStudioPage';
 import { VideoPlayer } from '../features/player/components/VideoPlayer';
 import { ModerationQueue } from '../features/moderation/components/ModerationQueue';
+import { WatchPage } from '../pages/WatchPage';
+import { AnalyticsDashboard } from '../pages/AnalyticsDashboard';
 import { ThemeToggle } from '../components/shared/ThemeToggle';
+import { NotificationBell } from '../features/notifications/components/NotificationBell';
 import { APP_NAME } from '../lib/constants';
 import { useUiStore } from '../store/uiStore';
 
-interface Video {
+export interface Video {
   id: string;
   title: string;
   category: string;
@@ -17,7 +21,7 @@ interface Video {
   premium: boolean;
 }
 
-interface Recommendation {
+export interface Recommendation {
   id: string;
   title: string;
   reason: string;
@@ -31,8 +35,8 @@ const initialVideos: Video[] = [
 ];
 
 export function AppRouter() {
-  const activeView = useUiStore((state: { activeView: 'home' | 'login' | 'upload' | 'watch' | 'moderation' }) => state.activeView);
-  const setActiveView = useUiStore((state: { setActiveView: (view: 'home' | 'login' | 'upload' | 'watch' | 'moderation') => void }) => state.setActiveView);
+  const activeView = useUiStore((state) => state.activeView);
+  const setActiveView = useUiStore((state) => state.setActiveView);
   const [videos, setVideos] = useState<Video[]>(initialVideos);
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(initialVideos[0]);
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
@@ -77,10 +81,13 @@ export function AppRouter() {
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle />
+            <NotificationBell />
             <button onClick={() => setActiveView('home')} className="rounded-full border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Home</button>
             <button onClick={() => setActiveView('login')} className="rounded-full border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Login</button>
+            <button onClick={() => setActiveView('signup')} className="rounded-full border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Sign Up</button>
             <button onClick={() => setActiveView('upload')} className="rounded-full border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Upload</button>
             <button onClick={() => setActiveView('moderation')} className="rounded-full border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Moderation</button>
+            <button onClick={() => setActiveView('analytics')} className="rounded-full border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Analytics</button>
           </div>
         </div>
       </header>
@@ -98,10 +105,12 @@ export function AppRouter() {
             statusText="Local demo mode"
           />
         )}
-        {activeView === 'login' && <LoginPage onAuthenticated={() => setActiveView('home')} />}
+        {activeView === 'login' && <LoginPage onAuthenticated={() => setActiveView('home')} onSwitchToSignup={() => setActiveView('signup')} />}
+        {activeView === 'signup' && <SignupPage onAuthenticated={() => setActiveView('home')} onSwitchToLogin={() => setActiveView('login')} />}
         {activeView === 'upload' && <CreatorStudioPage />}
-        {activeView === 'watch' && selectedVideo && <VideoPlayer video={selectedVideo} />}
+        {activeView === 'watch' && selectedVideo && <WatchPage video={selectedVideo} onBack={() => setActiveView('home')} />}
         {activeView === 'moderation' && <ModerationQueue />}
+        {activeView === 'analytics' && <AnalyticsDashboard />}
       </main>
     </div>
   );

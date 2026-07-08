@@ -4,9 +4,10 @@ import type { AuthPayload } from '../types';
 
 interface AuthPanelProps {
   onSuccess?: (payload: AuthPayload) => void;
+  onSwitchToSignup?: () => void;
 }
 
-export function AuthPanel({ onSuccess }: AuthPanelProps) {
+export function AuthPanel({ onSuccess, onSwitchToSignup }: AuthPanelProps) {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -36,7 +37,9 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
         </div>
         <div className="flex gap-2">
           <button type="button" onClick={() => setMode('login')} className={`rounded-full px-3 py-2 text-sm ${mode === 'login' ? 'bg-primary text-primary-foreground' : 'border border-border text-foreground'}`}>Login</button>
-          <button type="button" onClick={() => setMode('signup')} className={`rounded-full px-3 py-2 text-sm ${mode === 'signup' ? 'bg-primary text-primary-foreground' : 'border border-border text-foreground'}`}>Signup</button>
+          {onSwitchToSignup && (
+            <button type="button" onClick={onSwitchToSignup} className="rounded-full border border-border px-3 py-2 text-sm text-foreground">Sign Up</button>
+          )}
         </div>
       </div>
       <form onSubmit={handleSubmit} className="mt-5 space-y-3">

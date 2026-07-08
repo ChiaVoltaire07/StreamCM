@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 interface UiStoreState {
-  activeView: 'home' | 'login' | 'upload' | 'watch' | 'moderation';
+  activeView: 'home' | 'login' | 'signup' | 'upload' | 'watch' | 'moderation' | 'analytics';
   setActiveView: (view: UiStoreState['activeView']) => void;
 }
 
