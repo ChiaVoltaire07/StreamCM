@@ -10,9 +10,5 @@
     "dev:server": "npm --workspace server run dev",
     "build": "npm --workspace client run build && npm --workspace server run build",
     "test": "npm --workspace server run test"
-  },
-  "dependencies": {
-    "dotenv": "^17.4.2",
-    "openai": "^6.45.0"
   }
 }

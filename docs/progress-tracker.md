@@ -49,3 +49,12 @@ This document tracks the features, tasks, and rollout phases of StreamCM. It act
 
 - Whether to continue toward a production-grade version with real DB persistence, media processing, and full auth.
 - Whether to connect the repository to a remote GitHub origin.
+
+---
+
+## Deviations / Bug Fixes (flagged)
+
+- **`server/worker/index.ts` added as a placeholder.** `docker-compose.yml` runs `npm --prefix server run worker`, but no such script/file existed, so the `worker` container failed immediately on start. Added a minimal stub (logs + idles) matching the `worker/` path already planned in `docs/file-structure.md`. This is NOT the real transcode/notification worker — that's still Phase 2 work. Replace when BullMQ + FFmpeg integration begins.
+- **`@types/express` pinned from `^5.0.0` to `^4.17.21`.** The installed runtime is `express@4.x`, but the v5 type definitions were resolved, causing 5 `tsc` build errors (`req.params`/`req.query` typed as `string | string[]`). Pinned types to match the actual installed major version.
+- **Removed unused root dependencies `openai` and `dotenv`.** Neither was imported anywhere in `client/` or `server/`.
+
